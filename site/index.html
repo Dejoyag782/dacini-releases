@@ -135,10 +135,20 @@ input[type=range]{flex:1;height:44px;margin:0;accent-color:var(--red);font-size:
 #motion .lead p{color:#fff}
 #motion .win2{background:var(--wine);border-radius:12px;overflow:hidden}
 .win2 svg{width:100%;height:auto}
+#motion .cap,#motion dd,#motion .note{color:#fff}#motion dl div{grid-column:span 3;border-color:#fff}
+@media(max-width:680px){#motion dl div{grid-column:1/-1}}
 </style>
 <section id="motion"><div class="in">
-<div class="lead"><h2>Dacini Motion</h2><div><p>The next Dacini app for Windows. It is still being made, and the download will appear here when it is ready.</p><div class="get" data-get="motionWindows"></div></div></div>
-<div class="win2"><svg viewBox="0 0 1160 420" role="img" aria-label="A ball bouncing across the picture, with a keyframe marked below each bounce"><path d="M60 300Q250 -200 440 300M440 300Q620 -80 800 300M800 300Q950 40 1100 300" fill="none" stroke="#ff8a6b" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round"/><path d="M30 334H1130M30 379H1130" stroke="#7d2b3a" stroke-width="3"/><ellipse cx="60" cy="307" rx="35" ry="21" fill="#ffd9cc" opacity="0.14"/><ellipse cx="108" cy="191" rx="28" ry="28" fill="#ffd9cc" opacity="0.17"/><ellipse cx="155" cy="112" rx="28" ry="28" fill="#ffd9cc" opacity="0.2"/><ellipse cx="202" cy="66" rx="28" ry="28" fill="#ffd9cc" opacity="0.23"/><ellipse cx="250" cy="50" rx="28" ry="28" fill="#ffd9cc" opacity="0.25"/><ellipse cx="298" cy="66" rx="28" ry="28" fill="#ffd9cc" opacity="0.28"/><ellipse cx="345" cy="112" rx="28" ry="28" fill="#ffd9cc" opacity="0.31"/><ellipse cx="392" cy="191" rx="28" ry="28" fill="#ffd9cc" opacity="0.34"/><ellipse cx="440" cy="307" rx="35" ry="21" fill="#ffd9cc" opacity="0.37"/><ellipse cx="491" cy="207" rx="28" ry="28" fill="#ffd9cc" opacity="0.4"/><ellipse cx="543" cy="145" rx="28" ry="28" fill="#ffd9cc" opacity="0.43"/><ellipse cx="594" cy="114" rx="28" ry="28" fill="#ffd9cc" opacity="0.45"/><ellipse cx="646" cy="114" rx="28" ry="28" fill="#ffd9cc" opacity="0.48"/><ellipse cx="697" cy="145" rx="28" ry="28" fill="#ffd9cc" opacity="0.51"/><ellipse cx="749" cy="207" rx="28" ry="28" fill="#ffd9cc" opacity="0.54"/><ellipse cx="800" cy="307" rx="35" ry="21" fill="#ffd9cc" opacity="0.57"/><ellipse cx="850" cy="228" rx="28" ry="28" fill="#ffd9cc" opacity="0.6"/><ellipse cx="900" cy="184" rx="28" ry="28" fill="#ffd9cc" opacity="0.63"/><ellipse cx="950" cy="170" rx="28" ry="28" fill="#ffd9cc" opacity="0.65"/><ellipse cx="1000" cy="184" rx="28" ry="28" fill="#ffd9cc" opacity="0.68"/><ellipse cx="1050" cy="228" rx="28" ry="28" fill="#ffd9cc" opacity="0.71"/><ellipse cx="1100" cy="300" rx="28" ry="28" fill="#6fe8dc" opacity="1"/><path d="M60 368l11 11-11 11-11-11z" fill="#fff"/><path d="M440 368l11 11-11 11-11-11z" fill="#fff"/><path d="M800 368l11 11-11 11-11-11z" fill="#fff"/><path d="M1100 368l11 11-11 11-11-11z" fill="#6fe8dc"/></svg></div>
+<div class="lead"><h2>Dacini Motion</h2><div><p>For same-day edits, when the video has to be ready before the event is over. Keep adding footage as you shoot, and Dacini Motion places it in your project for you.</p><div class="get" data-get="motionWindows"></div></div></div>
+<div class="win2"><svg id="sde" viewBox="0 0 1160 430" role="img" aria-label="A timeline of clips cut on the beats of the music, with two new clips dropping into the empty places"></svg></div>
+<p class="cap">New footage drops into place on the beat. This is an illustration, not a screenshot.</p>
+<dl>
+<div><dt>Faster rough cuts</dt><dd>Get a first version of the edit quickly, then spend your time on the details.</dd></div>
+<div><dt>Beat sync</dt><dd>Cuts line up with the beat of your music.</dd></div>
+<div><dt>Camera tracking</dt><dd>Motion that follows the movement of the camera.</dd></div>
+<div><dt>New footage, placed for you</dt><dd>Clips you add later are picked up and put into the project automatically.</dd></div>
+</dl>
+<p class="note">Dacini Motion is still being made for Windows. The download will appear here when it is ready.</p>
 </div></section>
 
 <style>
@@ -221,6 +231,18 @@ const G=[['#ffc9a8','#ffdfc2','#fff6dc','#d9785f','#7d2b3a'],['#ffd98f','#ffeab8
   for(let k=0;k<6;k++)for(const v of[.035,.905]){const a=(i+(k+.3)/6)/N,b=(i+(k+.7)/6)/N;s+=poly([at(a,v),at(b,v),at(b,v+.06),at(a,v+.06)],'#ffd9cc')}}
  $('#film').innerHTML=s}
 $('#prev').innerHTML=scene((u,v)=>[u*480,v*270],G[4],.62,.36,.13,1.78);
+
+// Dacini Motion: clips cut on the beats, and new footage on its way in
+{const B=[30,140,250,360,470,580,690,800,910,1020,1130],beat=B[1]-B[0];let t='';
+ const clip=(a,b,y,h,g,su,o='')=>{const x=B[a]+3,w=B[b]-B[a]-6;return `<g ${o}>${scene((u,v)=>[x+u*w,y+v*h],g,su,.36,.13,w/h)}</g>`};
+ t+='<g fill="#6fe8dc">'+row(k=>{const x=30+k*1100,d=((x-30)%beat)/beat,h=8+44*Math.exp(-4*d)+9*Math.abs(Math.sin(x*.37));return `<rect x="${(x-3).toFixed(1)}" y="${(372-h/2).toFixed(1)}" width="6" height="${h.toFixed(1)}" rx="3"/>`},100).join('')+'</g>';
+ t+='<g stroke="#ff8a6b" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round">'+B.map(x=>`<path d="M${x} 176V410"/>`).join('')+'</g>';
+ t+=clip(0,2,196,118,G[1],.5)+clip(2,3,196,118,G[2],.5)+clip(4,6,196,118,G[4],.6)+clip(6,7,196,118,G[5],.5)+clip(9,10,196,118,G[7],.5);
+ for(const [a,b] of [[3,4],[7,9]])t+=`<rect x="${B[a]+5}" y="198" width="${B[b]-B[a]-10}" height="114" rx="6" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/>`;
+ t+=clip(3,4,26,118,G[3],.5,'transform="rotate(-5 415 85)"')+clip(7,9,20,118,G[6],.5,'transform="rotate(4 910 80)"');
+ for(const x of [415,910])t+=`<path d="M${x} 224V276M${x-16} 260L${x} 278L${x+16} 260" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const X=602,Y=238,q=36;t+=`<path d="M${X-q} ${Y-q+16}V${Y-q}H${X-q+16}M${X+q-16} ${Y-q}H${X+q}V${Y-q+16}M${X+q} ${Y+q-16}V${Y+q}H${X+q-16}M${X-q+16} ${Y+q}H${X-q}V${Y+q-16}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+ $('#sde').innerHTML=t}
 
 // Before and after
 {const P=(u,v)=>[u*1200,v*500],sx=744,sy=170;let fx=scene(P,G[6],.62,.34,.13,2.4);
