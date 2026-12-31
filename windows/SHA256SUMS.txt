@@ -1,0 +1,2 @@
+0ef471cc2285740da0b5e92692bccbebfd4087abfce19200678ed689d880bf1e  DaciniFX-Setup.exe
+8f70c6a2cf89a6bba11fed28fce6093268f2c4c9ace12a0ee7804c331230c721  DaciniStudio-Setup.exe
