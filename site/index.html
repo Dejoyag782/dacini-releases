@@ -65,7 +65,7 @@ h1{font-size:clamp(32px,4.6vw,52px)}
 </style>
 <header class="hero">
 <div class="in">
-<nav aria-label="Main"><b>Dacini</b><a href="#studio">Studio</a><a href="#fx">FX</a><a href="#android">Android</a></nav>
+<nav aria-label="Main"><b>Dacini</b><a href="#studio">Studio</a><a href="#fx">FX</a><a href="#motion">Motion</a><a href="#android">Android</a></nav>
 <div class="top">
 <h1>Video tools for your computer and your phone</h1>
 <div><p>Edit in Dacini Studio, bring 3D models into your footage with Dacini FX, and take five more apps with you on Android.</p>
@@ -131,6 +131,17 @@ input[type=range]{flex:1;height:44px;margin:0;accent-color:var(--red);font-size:
 </div></section>
 
 <style>
+#motion{background:var(--red);color:#fff}
+#motion .lead p{color:#fff}
+#motion .win2{background:var(--wine);border-radius:12px;overflow:hidden}
+.win2 svg{width:100%;height:auto}
+</style>
+<section id="motion"><div class="in">
+<div class="lead"><h2>Dacini Motion</h2><div><p>The next Dacini app for Windows. It is still being made, and the download will appear here when it is ready.</p><div class="get" data-get="motionWindows"></div></div></div>
+<div class="win2"><svg viewBox="0 0 1160 420" role="img" aria-label="A ball bouncing across the picture, with a keyframe marked below each bounce"><path d="M60 300Q250 -200 440 300M440 300Q620 -80 800 300M800 300Q950 40 1100 300" fill="none" stroke="#ff8a6b" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round"/><path d="M30 334H1130M30 379H1130" stroke="#7d2b3a" stroke-width="3"/><ellipse cx="60" cy="307" rx="35" ry="21" fill="#ffd9cc" opacity="0.14"/><ellipse cx="108" cy="191" rx="28" ry="28" fill="#ffd9cc" opacity="0.17"/><ellipse cx="155" cy="112" rx="28" ry="28" fill="#ffd9cc" opacity="0.2"/><ellipse cx="202" cy="66" rx="28" ry="28" fill="#ffd9cc" opacity="0.23"/><ellipse cx="250" cy="50" rx="28" ry="28" fill="#ffd9cc" opacity="0.25"/><ellipse cx="298" cy="66" rx="28" ry="28" fill="#ffd9cc" opacity="0.28"/><ellipse cx="345" cy="112" rx="28" ry="28" fill="#ffd9cc" opacity="0.31"/><ellipse cx="392" cy="191" rx="28" ry="28" fill="#ffd9cc" opacity="0.34"/><ellipse cx="440" cy="307" rx="35" ry="21" fill="#ffd9cc" opacity="0.37"/><ellipse cx="491" cy="207" rx="28" ry="28" fill="#ffd9cc" opacity="0.4"/><ellipse cx="543" cy="145" rx="28" ry="28" fill="#ffd9cc" opacity="0.43"/><ellipse cx="594" cy="114" rx="28" ry="28" fill="#ffd9cc" opacity="0.45"/><ellipse cx="646" cy="114" rx="28" ry="28" fill="#ffd9cc" opacity="0.48"/><ellipse cx="697" cy="145" rx="28" ry="28" fill="#ffd9cc" opacity="0.51"/><ellipse cx="749" cy="207" rx="28" ry="28" fill="#ffd9cc" opacity="0.54"/><ellipse cx="800" cy="307" rx="35" ry="21" fill="#ffd9cc" opacity="0.57"/><ellipse cx="850" cy="228" rx="28" ry="28" fill="#ffd9cc" opacity="0.6"/><ellipse cx="900" cy="184" rx="28" ry="28" fill="#ffd9cc" opacity="0.63"/><ellipse cx="950" cy="170" rx="28" ry="28" fill="#ffd9cc" opacity="0.65"/><ellipse cx="1000" cy="184" rx="28" ry="28" fill="#ffd9cc" opacity="0.68"/><ellipse cx="1050" cy="228" rx="28" ry="28" fill="#ffd9cc" opacity="0.71"/><ellipse cx="1100" cy="300" rx="28" ry="28" fill="#6fe8dc" opacity="1"/><path d="M60 368l11 11-11 11-11-11z" fill="#fff"/><path d="M440 368l11 11-11 11-11-11z" fill="#fff"/><path d="M800 368l11 11-11 11-11-11z" fill="#fff"/><path d="M1100 368l11 11-11 11-11-11z" fill="#6fe8dc"/></svg></div>
+</div></section>
+
+<style>
 #android{background:var(--wine);color:#ffece5}
 #android .lead p,.app p{color:#e6bfc0}
 .app{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding-block:20px;border-top:1px solid #6d2a40}
@@ -151,7 +162,7 @@ footer nav{padding:0}
 <details><summary>How to install an APK file</summary><ol><li>Open this page on your Android phone and tap the download button.</li><li>Open the file when the download finishes.</li><li>If Android asks, allow your browser to install apps, then go back.</li><li>Tap Install. You can switch that permission off again afterwards.</li></ol></details>
 </div></section>
 </main>
-<footer><div class="in"><nav aria-label="Footer"><b>Dacini</b><a href="#studio">Studio</a><a href="#fx">FX</a><a href="#android">Android</a></nav></div></footer>
+<footer><div class="in"><nav aria-label="Footer"><b>Dacini</b><a href="#studio">Studio</a><a href="#fx">FX</a><a href="#motion">Motion</a><a href="#android">Android</a></nav></div></footer>
 
 <script>
 {
@@ -160,6 +171,7 @@ footer nav{padding:0}
 const LINKS={
   studioWindows:{label:'Windows',file:'DaciniStudio-Setup.exe',url:'https://github.com/Dejoyag782/dacini-releases/raw/main/windows/DaciniStudio-Setup.exe'},
   fxWindows:{label:'Windows',file:'DaciniFX-Setup.exe',url:'https://github.com/Dejoyag782/dacini-releases/raw/main/windows/DaciniFX-Setup.exe'},
+  motionWindows:{label:'Windows',file:'DaciniMotion-Setup.exe',url:''},
   CineCore:{file:'CineCore.apk',url:'https://github.com/Dejoyag782/dacini-releases/raw/main/android/CineCore.apk'},
   FXCam:{file:'FXCam.apk',url:'https://github.com/Dejoyag782/dacini-releases/raw/main/android/FXCam.apk'},
   GradeLab:{file:'GradeLab.apk',url:'https://github.com/Dejoyag782/dacini-releases/raw/main/android/GradeLab.apk'},
