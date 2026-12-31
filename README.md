@@ -8,10 +8,11 @@ Downloads for the Dacini video apps.
 | --- | --- | --- | --- | --- |
 | Dacini Studio | 0.1.0 | Multitrack video editor | 64-bit Windows | [DaciniStudio-Setup.exe](https://github.com/Dejoyag782/dacini-releases/raw/main/windows/DaciniStudio-Setup.exe) |
 | Dacini FX | 0.10.0 | 3D animation and video compositing | 64-bit Windows, a graphics card with DirectX 12 or Vulkan | [DaciniFX-Setup.exe](https://github.com/Dejoyag782/dacini-releases/raw/main/windows/DaciniFX-Setup.exe) |
+| Dacini Motion | 0.9.0 | Same-day edits: rough cuts to the beat, updated as footage arrives | 64-bit Windows 10 or 11 | [DaciniMotion-Setup.exe](https://github.com/Dejoyag782/dacini-releases/raw/main/windows/DaciniMotion-Setup.exe) |
 
 These are early builds. They have been started with Wine on Linux, but not yet tested on a Windows computer.
 
-The installers are not signed, so Windows may show a warning before they start. Both apps use FFmpeg, a separate program, to read and write video. The installer offers to get it with winget; to add it later, run `winget install Gyan.FFmpeg`.
+The installers are not signed, so Windows may show a warning before they start. All three apps use FFmpeg, a separate program, to read and write video. The installers of Dacini Studio and Dacini FX offer to get it with winget; to add it later, run `winget install Gyan.FFmpeg`. Dacini Motion can download it on its Settings page.
 
 ## Android
 
