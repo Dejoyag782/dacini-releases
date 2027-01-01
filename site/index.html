@@ -177,26 +177,30 @@ footer nav{padding:0}
 
 <script>
 {
-// DOWNLOAD LINKS. When GitHub has a release with the same file name, the page uses that file
-// and shows its download count. Otherwise it uses url, or "coming soon" when url is empty.
+// DOWNLOAD LINKS. /download/<name> counts the download and then sends the visitor to the file,
+// see lib/apps.js. An app with ready:false shows "coming soon" until GitHub has a release with its file.
 const LINKS={
-  studioWindows:{label:'Windows',file:'DaciniStudio-Setup.exe',url:'https://github.com/Dejoyag782/dacini-releases/raw/main/windows/DaciniStudio-Setup.exe'},
-  fxWindows:{label:'Windows',file:'DaciniFX-Setup.exe',url:'https://github.com/Dejoyag782/dacini-releases/raw/main/windows/DaciniFX-Setup.exe'},
-  motionWindows:{label:'Windows',file:'DaciniMotion-Setup.exe',url:'https://github.com/Dejoyag782/dacini-releases/raw/main/windows/DaciniMotion-Setup.exe'},
-  CineCore:{file:'CineCore.apk',url:'https://github.com/Dejoyag782/dacini-releases/raw/main/android/CineCore.apk'},
-  FXCam:{file:'FXCam.apk',url:'https://github.com/Dejoyag782/dacini-releases/raw/main/android/FXCam.apk'},
-  GradeLab:{file:'GradeLab.apk',url:'https://github.com/Dejoyag782/dacini-releases/raw/main/android/GradeLab.apk'},
-  WarpCam:{file:'WarpCam.apk',url:'https://github.com/Dejoyag782/dacini-releases/raw/main/android/WarpCam.apk'},
-  VoiceCloner:{file:'VoiceCloner.apk',url:''}
+  studioWindows:{id:'dacini-studio',label:'Windows',ready:true},
+  fxWindows:{id:'dacini-fx',label:'Windows',ready:true},
+  motionWindows:{id:'dacini-motion',label:'Windows',ready:true},
+  CineCore:{id:'cinecore',ready:true},
+  FXCam:{id:'fxcam',ready:true},
+  GradeLab:{id:'gradelab',ready:true},
+  WarpCam:{id:'warpcam',ready:true},
+  VoiceCloner:{id:'voicecloner',file:'VoiceCloner.apk',ready:false}
 };
 const $=q=>document.querySelector(q);
-const button=(k,name)=>{const box=document.createElement('div');box.className='dl';
-  const draw=(url,count)=>{const l=LINKS[k],ok=/^https:\/\//.test(url),b=document.createElement(ok?'a':'span');b.className='btn'+(ok?'':' off');
-    if(ok){b.href=url;b.textContent=l.label?'Download for '+l.label:'Download';b.setAttribute('aria-label','Download '+name+(l.label?' for '+l.label:''))}
+const button=(k,name)=>{const box=document.createElement('div'),l=LINKS[k];box.className='dl';
+  l.draw=()=>{const b=document.createElement(l.ready?'a':'span');b.className='btn'+(l.ready?'':' off');
+    if(l.ready){b.href='/download/'+l.id;b.rel='nofollow';b.textContent=l.label?'Download for '+l.label:'Download';b.setAttribute('aria-label','Download '+name+(l.label?' for '+l.label:''));
+      b.addEventListener('click',()=>setTimeout(counts,2500))}
     else b.textContent=l.label?l.label+': coming soon':'Coming soon';
     box.replaceChildren(b);
-    if(count!=null){const c=document.createElement('small');c.textContent=count.toLocaleString('en')+(count===1?' download':' downloads');box.append(c)}};
-  draw(LINKS[k].url);LINKS[k].draw=draw;return box};
+    if(l.ready&&l.count!=null){const c=document.createElement('small');c.textContent=l.count.toLocaleString('en')+(l.count===1?' download':' downloads');box.append(c)}};
+  l.draw();return box};
+// Shows the number of downloads under each button
+const counts=()=>fetch('/api/downloads').then(r=>r.ok?r.json():{}).then(n=>{
+  for(const l of Object.values(LINKS))if(Number.isInteger(n[l.id])){l.count=n[l.id];l.draw()}}).catch(()=>{});
 for(const g of document.querySelectorAll('[data-get]'))for(const k of g.dataset.get.split(' '))g.append(button(k,g.closest('section').querySelector('h2').textContent));
 
 const APPS=[
@@ -208,10 +212,10 @@ const APPS=[
 for(const [n,d,c,i] of APPS){const a=document.createElement('article');a.className='app';
  a.innerHTML=`<svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" fill="${c}"/>${i}</svg><div><h3>${n}</h3><p>${d}</p></div>`;a.append(button(n,n));$('#apps').append(a)}
 
-// Newest file and total downloads of each app, from GitHub's public list of releases
-fetch('https://api.github.com/repos/Dejoyag782/dacini-releases/releases?per_page=100').then(r=>r.ok?r.json():[]).then(list=>{
-  for(const l of Object.values(LINKS)){const files=list.flatMap(r=>r.assets||[]).filter(f=>f.name===l.file);
-    if(files.length)l.draw(files[0].browser_download_url,files.reduce((n,f)=>n+f.download_count,0))}}).catch(()=>{});
+counts();
+// VoiceCloner is too large for the repository, so its button waits for a GitHub release with the file
+if(!LINKS.VoiceCloner.ready)fetch('https://api.github.com/repos/Dejoyag782/dacini-releases/releases/tags/voicecloner-v1.0').then(r=>r.ok?r.json():{}).then(r=>{
+  const l=LINKS.VoiceCloner;if((r.assets||[]).some(f=>f.name===l.file)){l.ready=true;l.draw()}}).catch(()=>{});
 
 // One hill scene, drawn through a mapping so it can follow the curve of the film
 const poly=(pts,f,o='')=>`<path d="M${pts.map(p=>p.map(n=>n.toFixed(1)).join(' ')).join('L')}Z" fill="${f}" ${o}/>`;

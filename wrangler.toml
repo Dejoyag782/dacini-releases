@@ -1,0 +1,10 @@
+# Cloudflare Pages settings for dacini.dejoyag.space
+name = "dacini"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "site"
+
+# Holds the download counts
+[[d1_databases]]
+binding = "DB"
+database_name = "dacini-downloads"
+database_id = "858a1091-c69e-44c2-bb0a-79fe02c7db3c"

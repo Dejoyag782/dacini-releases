@@ -6,9 +6,9 @@ Downloads for the Dacini video apps.
 
 | App | Version | What it does | Needs | Download |
 | --- | --- | --- | --- | --- |
-| Dacini Studio | 0.1.0 | Multitrack video editor | 64-bit Windows | [DaciniStudio-Setup.exe](https://github.com/Dejoyag782/dacini-releases/raw/main/windows/DaciniStudio-Setup.exe) |
-| Dacini FX | 0.10.0 | 3D animation and video compositing | 64-bit Windows, a graphics card with DirectX 12 or Vulkan | [DaciniFX-Setup.exe](https://github.com/Dejoyag782/dacini-releases/raw/main/windows/DaciniFX-Setup.exe) |
-| Dacini Motion | 0.9.0 | Same-day edits: rough cuts to the beat, updated as footage arrives | 64-bit Windows 10 or 11 | [DaciniMotion-Setup.exe](https://github.com/Dejoyag782/dacini-releases/raw/main/windows/DaciniMotion-Setup.exe) |
+| Dacini Studio | 0.1.0 | Multitrack video editor | 64-bit Windows | [DaciniStudio-Setup.exe](https://dacini.dejoyag.space/download/dacini-studio) |
+| Dacini FX | 0.10.0 | 3D animation and video compositing | 64-bit Windows, a graphics card with DirectX 12 or Vulkan | [DaciniFX-Setup.exe](https://dacini.dejoyag.space/download/dacini-fx) |
+| Dacini Motion | 0.9.0 | Same-day edits: rough cuts to the beat, updated as footage arrives | 64-bit Windows 10 or 11 | [DaciniMotion-Setup.exe](https://dacini.dejoyag.space/download/dacini-motion) |
 
 These are early builds. They have been started with Wine on Linux, but not yet tested on a Windows computer.
 
@@ -18,10 +18,10 @@ The installers are not signed, so Windows may show a warning before they start. 
 
 | App | Version | What it does | Needs | Download |
 | --- | --- | --- | --- | --- |
-| CineCore | 1.3 | Video camera with manual controls and log profiles | Android 8+ | [CineCore.apk](https://github.com/Dejoyag782/dacini-releases/raw/main/android/CineCore.apk) |
-| FXCam | 1.0 | Visual effects camera | Android 8+ | [FXCam.apk](https://github.com/Dejoyag782/dacini-releases/raw/main/android/FXCam.apk) |
-| GradeLab | 1.2 | Color grading for photos and video | Android 8+ | [GradeLab.apk](https://github.com/Dejoyag782/dacini-releases/raw/main/android/GradeLab.apk) |
-| WarpCam | 1.4 | Camera with warp effects | Android 8+ | [WarpCam.apk](https://github.com/Dejoyag782/dacini-releases/raw/main/android/WarpCam.apk) |
+| CineCore | 1.3 | Video camera with manual controls and log profiles | Android 8+ | [CineCore.apk](https://dacini.dejoyag.space/download/cinecore) |
+| FXCam | 1.0 | Visual effects camera | Android 8+ | [FXCam.apk](https://dacini.dejoyag.space/download/fxcam) |
+| GradeLab | 1.2 | Color grading for photos and video | Android 8+ | [GradeLab.apk](https://dacini.dejoyag.space/download/gradelab) |
+| WarpCam | 1.4 | Camera with warp effects | Android 8+ | [WarpCam.apk](https://dacini.dejoyag.space/download/warpcam) |
 
 VoiceCloner is not available here yet.
 
