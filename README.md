@@ -8,7 +8,7 @@ Downloads for the Dacini video apps.
 | --- | --- | --- | --- | --- |
 | Dacini Studio | 0.1.0 | Multitrack video editor | 64-bit Windows | [DaciniStudio-Setup.exe](https://dacini.dejoyag.space/download/dacini-studio) |
 | Dacini FX | 0.10.0 | 3D animation and video compositing | 64-bit Windows, a graphics card with DirectX 12 or Vulkan | [DaciniFX-Setup.exe](https://dacini.dejoyag.space/download/dacini-fx) |
-| Dacini Motion | 0.9.0 | Same-day edits: rough cuts to the beat, updated as footage arrives | 64-bit Windows 10 or 11 | [DaciniMotion-Setup.exe](https://dacini.dejoyag.space/download/dacini-motion) |
+| Dacini Motion | 0.10.0 | Same-day edits: rough cuts to the beat, updated as footage arrives | 64-bit Windows 10 or 11 | [DaciniMotion-Setup.exe](https://dacini.dejoyag.space/download/dacini-motion) |
 
 These are early builds. They have been started with Wine on Linux, but not yet tested on a Windows computer.
 
